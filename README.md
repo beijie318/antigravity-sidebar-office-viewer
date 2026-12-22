@@ -2,8 +2,9 @@
 
 **[简体中文](#简体中文) | [English](#english)**
 
+[![Release](https://img.shields.io/github/v/release/beijie318/antigravity-sidebar-office-viewer)](https://github.com/beijie318/antigravity-sidebar-office-viewer/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Windows-blue)]()
-[![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)]()
+[![Node](https://img.shields.io/badge/node-%3E%3D18%20%28source%20only%29-brightgreen)]()
 [![Antigravity](https://img.shields.io/badge/Antigravity-Plugin%20%2B%20Sidecar%20UI-purple)]()
 [![License](https://img.shields.io/badge/license-MIT-green)]()
 
@@ -46,10 +47,15 @@ Antigravity 桌面端默认侧边栏无法直接预览 `.docx`、`.xlsx`、`.ppt
 
 #### 环境要求
 - **操作系统**：Windows 10 / 11
-- **Node.js**：`>= 18`（含 `npm`）
+- **Node.js**：绿色版**无需安装**；仅方式二（从源码构建安装）需要 `Node.js >= 18`（含 `npm`）。
 - **可选（用于精准 PDF 转换与旧版 `.doc`/`.ppt` 解析）**：本机已安装 Microsoft Office 或 WPS Office（纯前端 `.docx`/`.pdf`/`.xlsx`/`.xls`/`.csv`/`.pptx` 预览不依赖本机 Office）。
 
-#### 一键安装
+#### 方式一：去 Releases 下载绿色版 `.zip` 双击一键安装（推荐，免 Node.js / 免 `npm install`）
+
+1. 前往 [**GitHub Releases**](https://github.com/beijie318/antigravity-sidebar-office-viewer/releases/latest) 下载最新版本的 **`office-viewer-v*-portable.zip`**（当前最新：[`office-viewer-v1.3.1-portable.zip`](https://github.com/beijie318/antigravity-sidebar-office-viewer/releases/download/v1.3.1/office-viewer-v1.3.1-portable.zip)）；
+2. 解压到本地任意文件夹，直接双击运行里面的 **`双击一键安装.bat`** 即可完成部署（已内置全部离线前端渲染组件，无需安装 Node.js 或联网执行 `npm install`）。
+
+#### 方式二：从源码克隆安装（适合二次开发）
 
 ```powershell
 git clone https://github.com/beijie318/antigravity-sidebar-office-viewer.git
@@ -57,9 +63,9 @@ cd antigravity-sidebar-office-viewer
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-脚本会自动将插件部署到 `%USERPROFILE%\.gemini\config\plugins\office-viewer`、安装离线渲染依赖并打包前端组件。
+脚本会自动将插件部署到 `%USERPROFILE%\.gemini\config\plugins\office-viewer`、执行 `npm install` 安装离线渲染依赖并打包前端组件。
 
-装完后：
+#### 启用与使用
 1. 在 Antigravity 左侧 **`Plugins`** 页面确认插件处于开启状态（若客户端正在运行，将开关关一下再打开即可热加载）；
 2. 对 AI 说一句 *“预览工作区里的 xxx.docx”*，或从右侧 `+ -> Plugins -> 文档预览` 直接打开面板即可使用。
 
@@ -118,10 +124,15 @@ By default, Antigravity's built-in side pane file viewer cannot render `.docx`, 
 
 #### Requirements
 - **OS**: Windows 10 / 11
-- **Node.js**: `>= 18` (with `npm`)
+- **Node.js**: **Not required** for the Portable `.zip` edition; `Node.js >= 18` (with `npm`) is only needed when building from source (Option 2).
 - **Optional (for Exact PDF mode & legacy `.doc`/`.ppt`)**: Microsoft Office or WPS Office installed locally (client-side `.docx`/`.pdf`/`.xlsx`/`.xls`/`.csv`/`.pptx` preview works without local Office).
 
-#### One-Command Installation
+#### Option 1: Download Portable `.zip` from Releases (Recommended — No Node.js / No `npm install`)
+
+1. Go to [**GitHub Releases**](https://github.com/beijie318/antigravity-sidebar-office-viewer/releases/latest) and download the latest **`office-viewer-v*-portable.zip`** (current latest: [`office-viewer-v1.3.1-portable.zip`](https://github.com/beijie318/antigravity-sidebar-office-viewer/releases/download/v1.3.1/office-viewer-v1.3.1-portable.zip));
+2. Extract the archive and double-click **`双击一键安装.bat`** inside to deploy — all offline rendering libraries are pre-bundled, so no Node.js or `npm install` is required.
+
+#### Option 2: Build & Install from Source (For Developers)
 
 ```powershell
 git clone https://github.com/beijie318/antigravity-sidebar-office-viewer.git
@@ -129,9 +140,9 @@ cd antigravity-sidebar-office-viewer
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-The installer deploys the plugin into `%USERPROFILE%\.gemini\config\plugins\office-viewer`, installs offline rendering dependencies, and bundles the frontend assets automatically.
+The installer deploys the plugin into `%USERPROFILE%\.gemini\config\plugins\office-viewer`, runs `npm install` for offline rendering dependencies, and bundles the frontend assets automatically.
 
-After installing:
+#### Enable & Use
 1. Open the **`Plugins`** page in Antigravity's left sidebar to verify the plugin is enabled (toggle off and on once to hot-load if Antigravity was already running);
 2. Ask the AI to *"preview xxx.docx in the workspace"*, or open the panel directly via `+ -> Plugins -> 文档预览` in the right pane.
 
