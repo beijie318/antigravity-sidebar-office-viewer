@@ -1,0 +1,19 @@
+# 默认按 LF 存储
+* text=auto
+
+# Git 钩子必须固定使用 LF，防止跨平台 sh/env 报 bad interpreter
+scripts/hooks/pre-commit text eol=lf
+
+# Windows PowerShell 与批处理脚本使用 CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 常见二进制资产
+*.png binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.zip binary

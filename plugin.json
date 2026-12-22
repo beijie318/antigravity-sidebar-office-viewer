@@ -1,0 +1,13 @@
+{
+  "name": "office-viewer",
+  "displayName": "反重力侧边栏预览 Office 插件 (Antigravity Sidebar Office Viewer)",
+  "description": "反重力侧边栏预览 Office 插件 | Antigravity Sidebar Office Preview Plugin — 支持 Word (.docx/.doc)、PDF (.pdf)、Excel (.xlsx/.xls/.csv) 与 PPT (.pptx/.ppt) 双模预览、多标签秒切、文字复制与保存热刷新。",
+  "version": "1.3.1",
+  "author": {
+    "name": "beijie318",
+    "url": "https://github.com/beijie318"
+  },
+  "homepage": "https://github.com/beijie318/antigravity-sidebar-office-viewer",
+  "repository": "https://github.com/beijie318/antigravity-sidebar-office-viewer",
+  "logo": "assets/logo.svg"
+}

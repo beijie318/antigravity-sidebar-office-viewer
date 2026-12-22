@@ -1,0 +1,680 @@
+:root {
+  --ov-bg: var(--background, #f6f7f9);
+  --ov-card: var(--card, #ffffff);
+  --ov-fg: var(--foreground, #1e293b);
+  --ov-muted: var(--muted-foreground, #64748b);
+  --ov-border: var(--border, #e2e8f0);
+  --ov-primary: var(--primary, #2563eb);
+  --ov-canvas-bg: #e5e7eb;
+  --ov-tab-bar-bg: #eef1f5;
+}
+
+html[data-theme="dark"] {
+  --ov-bg: var(--background, #14161a);
+  --ov-card: var(--card, #1e2128);
+  --ov-fg: var(--foreground, #e5e7eb);
+  --ov-muted: var(--muted-foreground, #94a3b8);
+  --ov-border: var(--border, #2e333d);
+  --ov-primary: var(--primary, #3b82f6);
+  --ov-canvas-bg: #0f1115;
+  --ov-tab-bar-bg: #121418;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ov-bg);
+  color: var(--ov-fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+/* 面板顶部多文档标签页栏 */
+.doc-tabs {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 5px 8px 0;
+  background: var(--ov-tab-bar-bg);
+  border-bottom: 1px solid var(--ov-border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.doc-tabs::-webkit-scrollbar {
+  height: 3px;
+}
+.doc-tabs::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.3);
+  border-radius: 3px;
+}
+
+.doc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 210px;
+  min-width: 86px;
+  height: 29px;
+  padding: 0 7px 0 9px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 7px 7px 0 0;
+  background: rgba(128, 128, 128, 0.08);
+  color: var(--ov-muted);
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+  transition: background 0.12s, color 0.12s;
+}
+.doc-tab:hover {
+  background: rgba(128, 128, 128, 0.16);
+  color: var(--ov-fg);
+}
+.doc-tab.active {
+  background: var(--ov-card);
+  color: var(--ov-fg);
+  font-weight: 600;
+  border-color: var(--ov-border);
+  position: relative;
+}
+.doc-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--ov-card);
+}
+
+.doc-tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: #64748b;
+}
+.dot-word { background: #2563eb; }
+.dot-pdf { background: #dc2626; }
+.dot-excel { background: #16a34a; }
+.dot-ppt { background: #ea580c; }
+
+.doc-tab-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-tab-close {
+  width: 17px;
+  height: 17px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ov-muted);
+  font-size: 13px;
+  line-height: 1;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.doc-tab-close:hover {
+  background: rgba(220, 38, 38, 0.16);
+  color: #dc2626;
+}
+
+/* 顶部工具栏 */
+.toolbar {
+  flex-shrink: 0;
+  background: var(--ov-card);
+  border-bottom: 1px solid var(--ov-border);
+  padding: 7px 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
+}
+
+.toolbar-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ext-badge {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #fff;
+  background: #64748b;
+  text-transform: uppercase;
+}
+.ext-word { background: #2563eb; }
+.ext-pdf { background: #dc2626; }
+.ext-excel { background: #16a34a; }
+.ext-ppt { background: #ea580c; }
+.ext-exact { background: #7c3aed; }
+
+.select-wrap {
+  flex: 1;
+  min-width: 90px;
+}
+
+.file-select {
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--ov-border);
+  background: var(--ov-bg);
+  color: var(--ov-fg);
+  font-size: 12.5px;
+  outline: none;
+  cursor: pointer;
+}
+.file-select:focus {
+  border-color: var(--ov-primary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.btn {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--ov-border);
+  background: var(--ov-card);
+  color: var(--ov-fg);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--ov-primary);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn.icon-only {
+  width: 28px;
+  padding: 0;
+}
+.btn.primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+.btn.primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+.btn.primary-soft {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.35);
+  color: #2563eb;
+}
+html[data-theme="dark"] .btn.primary-soft {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+}
+.btn.primary-soft.active-pdf {
+  background: rgba(124, 58, 237, 0.14);
+  border-color: rgba(124, 58, 237, 0.45);
+  color: #7c3aed;
+}
+html[data-theme="dark"] .btn.primary-soft.active-pdf {
+  color: #c4b5fd;
+}
+.btn.success-soft {
+  background: rgba(22, 163, 74, 0.12);
+  border-color: rgba(22, 163, 74, 0.38);
+  color: #15803d;
+}
+html[data-theme="dark"] .btn.success-soft {
+  color: #86efac;
+}
+
+.toolbar-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--ov-muted);
+}
+
+.meta-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.cache-pdf-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  color: #6d28d9;
+}
+html[data-theme="dark"] .cache-pdf-pill {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(167, 139, 250, 0.4);
+  color: #ddd6fe;
+}
+
+.file-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ov-border);
+  border-radius: 5px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--ov-bg);
+}
+
+.zoom-btn, .zoom-readout {
+  border: none;
+  background: transparent;
+  color: var(--ov-fg);
+  height: 21px;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0 6px;
+}
+.zoom-btn:hover, .zoom-readout:hover {
+  background: rgba(128, 128, 128, 0.14);
+}
+.zoom-readout {
+  border-left: 1px solid var(--ov-border);
+  border-right: 1px solid var(--ov-border);
+  min-width: 56px;
+}
+.zoom-readout.active {
+  color: var(--ov-primary);
+  font-weight: 600;
+}
+
+/* 顶部提示条 */
+.toast {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  max-width: 90%;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* 主视图画布 */
+.viewport {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  background: var(--ov-canvas-bg);
+}
+
+.empty-state {
+  max-width: 340px;
+  margin: 72px auto 24px;
+  padding: 24px 20px;
+  text-align: center;
+  background: var(--ov-card);
+  border: 1px dashed var(--ov-border);
+  border-radius: 12px;
+}
+.empty-icon {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+.empty-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.empty-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ov-muted);
+}
+
+.notice-card {
+  max-width: 400px;
+  margin: 56px auto 24px;
+  padding: 20px;
+  background: var(--ov-card);
+  border: 1px solid var(--ov-border);
+  border-radius: 10px;
+  text-align: center;
+}
+.notice-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.notice-body {
+  font-size: 12.5px;
+  color: var(--ov-muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+  word-break: break-word;
+}
+.notice-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.loading-overlay {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(1px);
+  z-index: 20;
+}
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid rgba(37, 99, 235, 0.25);
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.loading-text {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ov-fg);
+  background: var(--ov-card);
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ov-border);
+}
+
+/* 文档渲染舞台 */
+.stage-wrap {
+  min-height: 100%;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* docx-preview 覆写优化 */
+.stage .docx-wrapper {
+  background: transparent !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.stage .docx-wrapper > section.docx {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14) !important;
+  margin-bottom: 0 !important;
+}
+
+/* PDF 页面卡片与官方 TextLayer 透明文字选区层 */
+.pdf-page-card {
+  position: relative;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  margin-bottom: 14px;
+  line-height: 0;
+  --scale-factor: 1.5;
+}
+.pdf-page-card canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pdf-page-card .textLayer {
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+}
+.pdf-page-card .textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+.pdf-page-card .textLayer span.markedContent {
+  top: 0;
+  height: 0;
+}
+.pdf-page-card .textLayer ::selection {
+  background: rgba(37, 99, 235, 0.28);
+}
+.pdf-page-card .textLayer br::selection {
+  background: transparent;
+}
+.pdf-page-card .textLayer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: -1;
+  cursor: default;
+  user-select: none;
+}
+.pdf-page-card .textLayer .endOfContent.active {
+  top: 0;
+}
+.pdf-page-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  line-height: 1.4;
+  background: rgba(15, 23, 42, 0.65);
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Excel 表格视图 */
+.excel-container {
+  width: 100%;
+  overflow: auto;
+  background: var(--ov-card);
+  border: 1px solid var(--ov-border);
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+.excel-container table {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+  font-size: 12.5px;
+  color: var(--ov-fg);
+}
+.excel-container td, .excel-container th {
+  border: 1px solid var(--ov-border);
+  padding: 5px 10px;
+  white-space: pre-wrap;
+  max-width: 420px;
+  vertical-align: middle;
+}
+.excel-container tr:first-child td {
+  background: rgba(37, 99, 235, 0.07);
+  font-weight: 600;
+}
+.excel-container tr:nth-child(even) td {
+  background: rgba(128, 128, 128, 0.04);
+}
+
+.sheet-tabs {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  background: var(--ov-card);
+  border-top: 1px solid var(--ov-border);
+  overflow-x: auto;
+}
+.sheet-tab {
+  border: 1px solid var(--ov-border);
+  background: var(--ov-bg);
+  color: var(--ov-muted);
+  padding: 3px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sheet-tab.active {
+  background: var(--ov-primary);
+  border-color: var(--ov-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* PPT 视图容器 */
+.pptx-stage-host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* 拖拽文件覆盖层 */
+.drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(37, 99, 235, 0.14);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.drop-box {
+  background: var(--ov-card);
+  border: 2px dashed #2563eb;
+  border-radius: 14px;
+  padding: 28px 36px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+}
+.drop-icon {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+.drop-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.drop-sub {
+  font-size: 12px;
+  color: var(--ov-muted);
+}

@@ -1,0 +1,18 @@
+# ---- 运行时状态与个人预览缓存（包含本地浏览路径与临时 PDF，严禁提交）----
+.runtime/
+
+# ---- Node 依赖与本地构建产物（安装时自动生成，不进仓库）----
+node_modules/
+sidecars/viewer/vendor/
+npm-debug.log*
+
+# ---- 个人本地笔记 ----
+发布新版本操作步骤.md
+
+# ---- 系统与编辑器 ----
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+.idea/
+.vscode/
